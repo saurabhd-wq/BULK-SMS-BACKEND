@@ -70,7 +70,7 @@ const callback = async (
 
         // });
         return res.redirect(
-            "http://localhost:5173"
+            "https://bulk-sms-backend-elxp.onrender.com"
         );
 
     }
