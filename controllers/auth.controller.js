@@ -70,7 +70,7 @@ const callback = async (
 
         // });
         return res.redirect(
-            "https://bulk-sms-backend-elxp.onrender.com"
+            "https://bulk-sms-frontend-kohl.vercel.app"
         );
 
     }
