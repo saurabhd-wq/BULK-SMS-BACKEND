@@ -58,15 +58,45 @@ const sendSMS = async (req, res) => {
 
             // Twilio call next step me enable karenge
 
-            results.push({
+            try {
 
-                name: `${contact.properties.firstname || ""} ${contact.properties.lastname || ""}`,
+                const sms = await sendMessage(
 
-                phone,
+                    phone,
 
-                status: "Ready"
+                    message
 
-            });
+                );
+
+                results.push({
+
+                    name: `${contact.properties.firstname || ""} ${contact.properties.lastname || ""}`,
+
+                    phone,
+
+                    sid: sms.sid,
+
+                    status: sms.status
+
+                });
+
+            }
+
+            catch (err) {
+
+                results.push({
+
+                    name: `${contact.properties.firstname || ""} ${contact.properties.lastname || ""}`,
+
+                    phone,
+
+                    status: "Failed",
+
+                    error: err.message
+
+                });
+
+            }
 
         }
 
